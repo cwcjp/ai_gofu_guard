@@ -1,4 +1,9 @@
 # 非公開ファイル
-v0.2
-v1.0/00_difference_audit_and_handoff_v1.0.1.md
+/v0.2/
+/v1.0/00_difference_audit_and_handoff_v1.0.1.md
+/tree.txt
+/examples/color-web/
 
+# 旧版保全領域
+/archive/v0.2/*
+!/archive/v0.2/README.md

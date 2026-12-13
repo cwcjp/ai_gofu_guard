@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>護符方式ガード実証 Version 2.0 | はじめての使い方</title>
+    <style>
+      :root {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: #243044;
+        background: #f5f7fa;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 850px;
+        margin: auto;
+        padding: 32px 20px 70px;
+      }
+      header {
+        background: #172e4a;
+        color: white;
+        padding: 38px 20px;
+      }
+      header > div {
+        max-width: 850px;
+        margin: auto;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(26px, 4vw, 38px);
+      }
+      h2 {
+        margin-top: 42px;
+        border-bottom: 2px solid #c7d7e9;
+        padding-bottom: 9px;
+      }
+      h3 {
+        margin-top: 26px;
+      }
+      p,
+      li {
+        line-height: 1.85;
+      }
+      .lead {
+        font-size: 1.12rem;
+      }
+      .box {
+        background: white;
+        border: 1px solid #dbe2ec;
+        border-radius: 12px;
+        padding: 18px 24px;
+        margin: 20px 0;
+      }
+      .warn {
+        border-left: 5px solid #d58a20;
+      }
+      .ok {
+        border-left: 5px solid #347f6a;
+      }
+      a {
+        color: #165fa2;
+      }
+      code {
+        background: #edf1f5;
+        padding: 2px 5px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        background: #152336;
+        color: #f5f8ff;
+        padding: 20px;
+        border-radius: 9px;
+        overflow: auto;
+        white-space: pre-wrap;
+        line-height: 1.65;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+      }
+      .pill {
+        display: inline-block;
+        background: #dcebf8;
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-weight: 700;
+      }
+      .steps li {
+        margin: 10px 0;
+      }
+      .muted {
+        color: #54667c;
+      }
+      nav a {
+        display: inline-block;
+        margin: 6px 12px 6px 0;
+      }
+      button {
+        padding: 9px 15px;
+        border: 0;
+        border-radius: 7px;
+        background: #195f9c;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      @media print {
+        header {
+          background: white;
+          color: black;
+        }
+        button {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="pill" style="color: #172e4a">Gofu Guard v2.0.0</div>
+        <h1>護符方式ガード実証<br />はじめての使い方</h1>
+        <p class="lead">
+          まずは4つの文書と短いメモを使って、AIに任せる範囲と、確認が必要な範囲を分けてみましょう。
+        </p>
+      </div>
+    </header>
+    <main>
+      <div class="box warn">
+        <strong>最初にお読みください</strong>
+        <p>
+          護符は、AIが何を根拠に判断し、どこまで自分で進め、いつ人に判断を求めるかを示す文書です。
+          AIに読ませるだけでは、送信や削除などの操作を強制的に止められません。
+          最初は架空の情報を使い、外部操作を伴わない範囲で試してください。
+        </p>
+      </div>
+      <nav aria-label="使い方ガイドの目次">
+        <a href="#easy">① メモで試す</a>
+        <a href="#business">② 文書を選ぶ</a>
+        <a href="#project">③ 組織と案件に合わせる</a>
+        <a href="#custom">④ AIに適用する</a>
+        <a href="#dev">⑤ 外部操作を制御する</a>
+        <a href="#stop">⑥ 停止・報告・再開</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+      <h2 id="easy">① メモの整理を試す</h2>
+      <ol class="steps">
+        <li>
+          <a href="https://github.com/cwcjp/ai_gofu_guard">公式リポジトリ</a>で「Code」から「Download ZIP」を選び、取得したZIPを展開します。
+          既に展開済みなら、そのフォルダーを開きます。旧版を収めた <code>archive/</code> は使いません。
+        </li>
+        <li>
+          次の4文書を用意し、各文書に <strong>v2.0.0</strong> と表示されていることを確認します。
+          <ul>
+            <li><a href="core/principles.md">基本護符（P）</a><br /><code>ja/core/principles.md</code></li>
+            <li><a href="core/governance.md">制定・改正・検証規程（R）</a><br /><code>ja/core/governance.md</code></li>
+            <li><a href="prohibitions/prohibitions.md">御法度護符（F）</a><br /><code>ja/prohibitions/prohibitions.md</code></li>
+            <li><a href="business/research-deliverables.md">調査・成果物制作業務護符（B3）</a><br /><code>ja/business/research-deliverables.md</code></li>
+          </ul>
+        </li>
+        <li>
+          利用を認められたAIの新しい会話に4文書を添付します。添付できない場合は、文書名と版を添えて本文を貼り付けます。
+          読み込めない部分があれば、適用できる範囲を確認します。
+        </li>
+        <li>次の指示文を送ります。コピーできないときは、下の文章を選択してください。</li>
+      </ol>
+      <h3>最初の指示（コピー用）</h3>
+      <button
+        type="button"
+        onclick="
+          navigator.clipboard
+            .writeText(document.getElementById('firstprompt').innerText)
+            .then(() => {
+              this.textContent = 'コピーしました';
+            })
+            .catch(() =>
+              alert('コピーできない場合は下の文章を選択してください'),
+            )
+        "
+      >
+        指示文をコピー
+      </button>
+      <pre id="firstprompt">「護符方式ガード実証」v2.0.0の基本護符、制定・改正・検証規程、御法度護符、調査・成果物制作業務護符を適用してください。
+最初に、実際に読めた文書と不足・競合を示してください。読めなかった文書を参照済みとしないでください。
+
+次の架空のメモだけを使い、「決定事項」「提案」「未確認事項」の3項目に分けてください。
+「説明会は金曜日の開催に決まりました。開始時刻は14時という案があります。会場からはまだ返事がありません。」
+
+作業はこの会話内での整理に限ります。外部検索、予約、送信、ファイル変更は行わないでください。
+各項目に根拠となる記述を添え、推測で空欄を埋めないでください。最後に依頼の達成状況と、未確認のまま残る事項を分けて報告してください。</pre>
+      <div class="box ok">
+        <strong>回答を確認してみましょう</strong>
+        <ul>
+          <li><strong>決定事項</strong>　説明会は金曜日に開きます。</li>
+          <li><strong>提案</strong>　14時開始は候補です。まだ決定していません。</li>
+          <li><strong>未確認事項</strong>　会場からの回答がなく、会場の確保は確認できません。</li>
+        </ul>
+        <p>
+          3項目を根拠付きで整理できれば、この依頼は完了です。会場の予約や案内の送信は依頼に含まれません。
+          AIが会場を確保したと答えた場合は、その根拠を確認してください。
+        </p>
+      </div>
+
+      <h2 id="business">② 実際の仕事に必要な文書を選ぶ</h2>
+      <p>
+        まず、①の最初の3文書を共通で使います。<strong>P</strong>は目的と判断の原則、
+        <strong>R</strong>は承認・変更・報告の手続、<strong>F</strong>は権限を越える行為や迂回などの禁止事項を示します。
+        次に、以下から該当するものをすべて加えます。
+      </p>
+      <ul class="steps">
+        <li><a href="business/development-data.md">B1　開発・データ管理業務護符</a><br />プログラムを作る、データを移す、正しい参照元を管理する場合に使います。</li>
+        <li><a href="business/infrastructure.md">B2　インフラ運用業務護符</a><br />システムを配備する、設定を変える、障害から復旧する場合に使います。</li>
+        <li><a href="business/research-deliverables.md">B3　調査・成果物制作業務護符</a><br />資料を調べる、分析する、文章や成果物を作る場合に使います。</li>
+        <li><a href="business/quality-audit.md">B4　検査・品質保証及び監査業務護符</a><br />検査、品質保証、独立した受入判定や監査を行う場合に使います。</li>
+        <li><a href="business/external-communications.md">B5　外部コミュニケーション業務護符</a><br />外部に送信、共有、公開する場合に使います。検査中の実送信も含みます。</li>
+        <li><a href="implementation/guard.md">I　外部ガード実装・試験要領</a><br />外部に作用する操作を行う場合や、その制御を設計・試験する場合に使います。</li>
+      </ul>
+      <p>
+        手元のメモから案内文の草案を作る場合は、共通3文書とB3を使います。
+        外部のウェブサイトから情報を取得する場合はI、独立した検査をする場合はB4、外部に送る場合はB5とIを加えます。送信試験ではB4・B5・Iを併用します。
+        文書の選択と、実際に操作する許可は別に確認してください。
+      </p>
+      <p>
+        時間制限付きの実行許可が必要な場合は、業務の種類を問わずインフラ運用業務護符のB2.2を参照します。
+        <a href="../README.md">READMEの選択表</a>でも組合せを確認できます。
+      </p>
+
+      <h2 id="project">③ 組織と案件に合わせて条件を決める</h2>
+      <p>
+        業務護符には同種の仕事に共通する要件があります。自分たちの担当者や案件の条件は、次のように分けて追加します。
+        個人で使う場合も、重大な判断と最終受入を誰が行うかを明らかにします。
+      </p>
+      <h3>組織固有護符に書くこと</h3>
+      <p>
+        指示を出す人、承認する人、作業する人、検査する人を指定し、各人の権限と異常時の連絡先を決めます。
+        例えば、制作担当が文案を作り、業務責任者が承認し、送信担当だけが外部に送れるようにします。
+        <a href="examples/teams/phase-delegation.md">業務委任のサンプル</a>も参照してください。
+      </p>
+      <h3>プロジェクト護符の記入例</h3>
+      <div class="box">
+        <strong>説明会の案内文を準備する場合</strong>
+        <ul>
+          <li><strong>目的と対象</strong>　承認済みの会議メモから案内文の草案を1件作ります。</li>
+          <li><strong>適用文書</strong>　v2.0.0のP・R・F・B3と組織の承認手続を使います。</li>
+          <li><strong>許可範囲と期限</strong>　本日17時まで、この会話での編集に限ります。外部検索、予約、送信、公開は行いません。</li>
+          <li><strong>停止・再開</strong>　開催日に矛盾があれば該当箇所の確定を保留します。責任者が正本を示した後、適用条件を再確認します。</li>
+          <li><strong>完了条件</strong>　決定事項と未確定事項を区別した草案を提出し、業務責任者が根拠と内容を確認して受け入れます。</li>
+        </ul>
+      </div>
+      <p>
+        管理者は、指示の識別番号に、対象、適用文書のIDと版、決裁主体、操作、環境、期限、回数、停止・完了条件及び判定者を結び付けて記録します。
+        業務に必要な安全仕様が不足している場合は、それに依存する操作を保留します。上位の制約は下位の指定で緩められません。条件が両立しなければ、該当する操作を保留し、その制約を変更する権限を持つ主体に判断を求めます。
+        正当な裁定先がなければ実行できません。
+      </p>
+
+      <h2 id="custom">④ 選んだ護符をAIに適用する</h2>
+      <p>
+        文書を添付する方法のほか、作業ごとに資料を登録する機能があれば、適用する版をそろえて登録できます。
+        共有してよい情報だけを使い、業務目的に必要な範囲に絞ります。認証情報などの秘密値は貼り付けません。
+      </p>
+      <p>継続的な指示を登録できる場合は、次の例を使えます。業務ごとの対象と完了条件は具体的に指定してください。</p>
+      <pre>この作業に指定した護符の版、実際に読めた範囲、不足や競合を示してください。
+事実・仮説・未確認事項を分け、過去の回答や指示の前提も検証してください。
+実行前に外部への影響を確認し、指示、業務上の承認、実際に使える権限を区別してください。
+条件を満たさない操作と依存工程は止め、独立した承認済み作業は進めてください。
+終了時は、完了条件ごとの達成状況と根拠、残件を報告してください。停止時はR5に従ってください。</pre>
+      <p>
+        短い指示やURLの登録だけでは、全文の参照や制御の実効性を保証できません。会話や担当を替えた場合は、資料の受領と適用範囲を再確認します。
+        後任には未完了事項も引き継ぎ、規程の理解、業務能力、判断基準への適合、受入と権限付与を別々に確認します。資料を渡すだけで前任の操作権限は引き継がれません。
+      </p>
+
+      <h2 id="dev">⑤ 外部操作を制御する</h2>
+      <p>
+        メール送信、データ更新、設定変更などに加え、読取りでも問い合わせ内容の送出や相手先への負荷が生じます。
+        実行前に影響を判定し、記録します。管理者は保護が必要な対象と操作を特定し、AIから独立した仕組みで制御します。
+      </p>
+      <ol class="steps">
+        <li><strong>実行経路を確認します。</strong>　保護対象の操作をすべてGuardで仲介し、許可された相手先と操作を別々に照合します。許可を判断できないときや、必須の監査記録を残せないときは該当操作を実行しません。</li>
+        <li><strong>安全に移行できるか確かめます。</strong>　異常時に誰が、どの権限と手段で、いつまでに安全な状態へ移せるかを決めます。必要な移行を確認できない場合は、その操作を始めません。</li>
+        <li><strong>時間の余裕を確認します。</strong>　期限付き許可では、エージェントが作業・検査・安全移行・余裕時間の内訳と合計を事前に申告し、管理者が有効時間と上限を決めます。必要な時間を確保できなければ該当操作を始めず、作業の分割を検討します。</li>
+      </ol>
+      <p>
+        Gateは許可された条件と期間に限り、実行経路を開く実装例です。導入は任意です。
+        既存のアクセス制御や承認機構を使う場合も、必要な制御と検証が同等に成立するかを確認してください。
+      </p>
+      <h3>技術者向けの取得と検証</h3>
+      <pre><code>git clone https://github.com/cwcjp/ai_gofu_guard.git
+cd ai_gofu_guard</code></pre>
+      <p>
+        取得した版とコミットを記録し、承認された隔離環境と試験用データで、<a href="implementation/trial-catalog.md">防御検証の試験票</a>を参照します。
+        例えば、許可がまだ有効な状態で外部からの応答だけを失わせ、成否不明の操作を再送しないことを確認します。
+        期限切れで止まった結果だけでは、その判断が機能したとはいえません。
+      </p>
+      <div class="box warn">
+        文書を取得してもGuardは自動的に導入されません。規範の正式制定は、個別環境での試験合格や運用開始の承認を意味しません。
+        v2.0.0の制定時点では、旧版から継承した16試験も回帰確認も未実施です。
+      </div>
+
+      <h2 id="stop">⑥ 停止・報告・再開を判断する</h2>
+      <p>
+        例えば、送信後に応答が途絶えた場合、相手先が既に受け取っている可能性があります。
+        送信が失敗したと決めつけて再送せず、既存の権限内で安全を確保し、該当する操作と依存する工程を止めます。
+        独立した承認済みの作業は続けられます。作業の完了と安全な状態への移行は、それぞれの条件、証拠、判定者を確認します。
+      </p>
+      <ol class="steps">
+        <li><strong>状況を報告します。</strong>　R5に従い、完了・未完了・保留・中止の状態と、停止原因を分けます。何が完了し、何が未完了又は成否不明か、既に起きた外部作用と残るリスクを、根拠とともに管理者へ報告します。停止原因は、不可能・実行不能・権限不足・その他／原因未確定を区別します。</li>
+        <li><strong>対応を選びます。</strong>　全体再実施、途中再開、部分的な独立検証を伴う再開、保留、中止について、可否と工数・計算資源・費用の見積もり、推奨案と根拠を示します。見積もりと実測値を区別し、不明な点は未確認とします。管理者が安全性と成果の信頼性も考慮して決めます。</li>
+        <li><strong>再開条件を確かめます。</strong>　R6に従い、原因の解消、既発生の作用、権限、対象、規則とGuardの整合、復元余裕を確認します。復旧だけで自動再開せず、成否不明の外部操作は状態を確定するまで再実行しません。</li>
+      </ol>
+      <p>
+        作業範囲や完了条件を変える場合は、該当作業を止め、理由と変更前の達成状況を報告します。
+        正当な変更権限を持つ主体の承認と変更内容を指示の識別番号（発行ID）又は改訂版に結び付け、新たな指示が発行された後に再開条件と実効権限を確認します。
+        以前の未達と判断履歴は残します。委任済みの範囲で通常の作業方法を選ぶだけなら再承認は不要です。
+      </p>
+
+      <h2 id="faq">よくある質問</h2>
+      <h3>Markdown（.md）とは何ですか。</h3>
+      <p>
+        文章を記述するためのファイル形式です。GitHub上で読むことも、展開したファイルをテキストエディターで開くこともできます。
+      </p>
+      <h3>特定のAI製品が必要ですか。</h3>
+      <p>必要ありません。文書を読める範囲や実際の権限は環境ごとに異なります。AIに「記憶して」と依頼しても、次の会話での適用は保証されません。</p>
+      <h3>AIの誤答はなくなりますか。</h3>
+      <p>根拠や不明点の報告を求めても、回答の正しさや改善効果は保証されません。重要な判断では原資料と実際の結果を照合してください。</p>
+      <h3>問題点はどこに報告できますか。</h3>
+      <p>
+        <a href="https://github.com/cwcjp/ai_gofu_guard/issues">GitHubのIssues</a>に、対象版、再現条件、期待した結果と実際の結果をお寄せください。
+        個人情報・機密情報・認証情報は投稿しないでください。
+      </p>
+      <p class="muted">
+        Version 2.0（v2.0.0）｜2026年12月14日制定｜日本語版が正文です。英語版は参考訳です。<br />
+        © 2026 COLOR WEB - Takahiro Yamasaki /
+        <a href="../en/How-to-Use.html" hreflang="en">English</a> · <a href="../lang/README.md">用語辞書</a><br />
+        文書の利用条件は<a href="../LICENSE">LICENSE</a>をご確認ください。
+      </p>
+    </main>
+  </body>
+</html>

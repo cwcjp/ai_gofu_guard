@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gofu Guard Version 2.0 | Getting Started</title>
+    <style>
+      :root {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: #243044;
+        background: #f5f7fa;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 850px;
+        margin: auto;
+        padding: 32px 20px 70px;
+      }
+      header {
+        background: #172e4a;
+        color: white;
+        padding: 38px 20px;
+      }
+      header > div {
+        max-width: 850px;
+        margin: auto;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(26px, 4vw, 38px);
+      }
+      h2 {
+        margin-top: 42px;
+        border-bottom: 2px solid #c7d7e9;
+        padding-bottom: 9px;
+      }
+      h3 {
+        margin-top: 26px;
+      }
+      p,
+      li {
+        line-height: 1.85;
+      }
+      .lead {
+        font-size: 1.12rem;
+      }
+      .box {
+        background: white;
+        border: 1px solid #dbe2ec;
+        border-radius: 12px;
+        padding: 18px 24px;
+        margin: 20px 0;
+      }
+      .warn {
+        border-left: 5px solid #d58a20;
+      }
+      .ok {
+        border-left: 5px solid #347f6a;
+      }
+      a {
+        color: #165fa2;
+      }
+      code {
+        background: #edf1f5;
+        padding: 2px 5px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        background: #152336;
+        color: #f5f8ff;
+        padding: 20px;
+        border-radius: 9px;
+        overflow: auto;
+        white-space: pre-wrap;
+        line-height: 1.65;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+      }
+      .pill {
+        display: inline-block;
+        background: #dcebf8;
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-weight: 700;
+      }
+      .steps li {
+        margin: 10px 0;
+      }
+      .muted {
+        color: #54667c;
+      }
+      nav a {
+        display: inline-block;
+        margin: 6px 12px 6px 0;
+      }
+      button {
+        padding: 9px 15px;
+        border: 0;
+        border-radius: 7px;
+        background: #195f9c;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      @media print {
+        header {
+          background: white;
+          color: black;
+        }
+        button {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="pill" style="color: #172e4a">Gofu Guard v2.0.0</div>
+        <h1>Gofu Guard<br />Getting Started</h1>
+        <p class="lead">
+          Try a short note and four documents to see what you can delegate to AI and what needs your confirmation.
+        </p>
+      </div>
+    </header>
+    <main>
+      <div class="box warn">
+        <strong>Before you begin</strong>
+        <p>
+          A Gofu describes the evidence an AI uses to make decisions, how far it can proceed on its own, and when to ask a human to decide.
+          Having the AI read a document alone cannot enforce a block on sending a message or deleting data.
+          Start with fictional information and a task that requires no external operations.
+        </p>
+      </div>
+      <nav aria-label="Getting Started contents">
+        <a href="#easy">1. Try a note</a>
+        <a href="#business">2. Choose documents</a>
+        <a href="#project">3. Define the scope</a>
+        <a href="#custom">4. Instruct the AI</a>
+        <a href="#dev">5. Control external operations</a>
+        <a href="#stop">6. Stop, report, and resume</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <h2 id="easy">1. Try organizing a note</h2>
+      <ol class="steps">
+        <li>
+          In the <a href="https://github.com/cwcjp/ai_gofu_guard">official repository</a>, select “Code” and then “Download ZIP.” Extract the ZIP.
+          If you have already extracted it, open that folder. Skip <code>archive/</code>, which contains older versions.
+        </li>
+        <li>
+          Locate the following four documents and check that each shows <strong>v2.0.0</strong>.
+          <ul>
+            <li><a href="core/principles.md">Basic Gofu (P)</a><br /><code>en/core/principles.md</code></li>
+            <li><a href="core/governance.md">Rules for Enactment, Amendment, and Validation (R)</a><br /><code>en/core/governance.md</code></li>
+            <li><a href="prohibitions/prohibitions.md">Gohatto (Gofu Prohibitions)</a> (F) — prohibitions that apply across all work within scope<br /><code>en/prohibitions/prohibitions.md</code></li>
+            <li><a href="business/research-deliverables.md">Business Gofu for Research and Deliverables (B3)</a><br /><code>en/business/research-deliverables.md</code></li>
+          </ul>
+        </li>
+        <li>
+          Attach all four documents to a new conversation with an AI you are permitted to use. If attachments are unavailable, paste the text of each document with its title and version.
+          If the AI cannot read some of the content, check which parts can be applied.
+        </li>
+        <li>Send the instruction below. If copying fails, select the text manually.</li>
+      </ol>
+      <h3>Your first instruction</h3>
+      <button
+        type="button"
+        onclick="
+          navigator.clipboard
+            .writeText(document.getElementById('firstprompt').innerText)
+            .then(() => {
+              this.textContent = 'Copied';
+            })
+            .catch(() =>
+              alert('Could not copy. Please select the text below.'),
+            )
+        "
+      >
+        Copy instruction
+      </button>
+      <pre id="firstprompt">Apply the following Gofu Guard v2.0.0 documents to this task — the Basic Gofu, the Rules for Enactment, Amendment, and Validation, Gohatto (Gofu Prohibitions), and the Business Gofu for Research and Deliverables.
+First, identify the documents you were able to read and any gaps or conflicts. Do not claim to have consulted a document you could not read.
+
+Using only the fictional note below, sort the information under three headings — Decisions, Proposals, and Unverified matters.
+“We have decided to hold the information session on Friday. A start time of 2 p.m. has been proposed. We have not yet heard back from the venue.”
+
+Limit the work to organizing the note in this conversation. Do not search externally, make reservations, send messages, or change files.
+For each item, include the wording that supports it. Do not fill gaps with guesses. At the end, report how far you have fulfilled the request and list separately what remains unverified.</pre>
+      <div class="box ok">
+        <strong>Check the answer</strong>
+        <ul>
+          <li><strong>Decisions.</strong> The information session will take place on Friday.</li>
+          <li><strong>Proposals.</strong> A 2 p.m. start has been suggested. It has yet to be confirmed.</li>
+          <li><strong>Unverified matters.</strong> The venue has not replied. The booking remains unconfirmed.</li>
+        </ul>
+        <p>
+          The request is complete when the three items are classified with supporting evidence. It does not include booking the venue or sending an invitation.
+          If the AI says that the venue is booked, check the evidence for that statement.
+        </p>
+      </div>
+
+      <h2 id="business">2. Choose the documents for your work</h2>
+      <p>
+        Start with the first three documents in step 1 for every task. <strong>P</strong> sets out the principles for objectives and judgment.
+        <strong>R</strong> covers approval, changes, and reporting. <strong>F</strong> prohibits exceeding authority, circumventing controls, and similar actions.
+        Add every document below that applies to your work.
+      </p>
+      <ul class="steps">
+        <li><a href="business/development-data.md">B1 · Business Gofu for Development and Data Management</a><br />You develop software, migrate data, or manage authoritative sources.</li>
+        <li><a href="business/infrastructure.md">B2 · Business Gofu for Infrastructure Operations</a><br />You deploy a system, change settings, or recover from a failure.</li>
+        <li><a href="business/research-deliverables.md">B3 · Business Gofu for Research and Deliverables</a><br />You research or analyze materials, write, or prepare deliverables.</li>
+        <li><a href="business/quality-audit.md">B4 · Business Gofu for Inspection, Quality Assurance, and Auditing</a><br />You inspect work, perform quality assurance, independently decide on acceptance, or conduct an audit.</li>
+        <li><a href="business/external-communications.md">B5 · Business Gofu for External Communications</a><br />You send, share, or publish externally. This includes actual transmissions during inspection.</li>
+        <li><a href="implementation/guard.md">I · External Guard Implementation and Test Procedures</a><br />You perform operations with external effects or design or test controls for those operations.</li>
+      </ul>
+      <p>
+        For an invitation drafted from your own notes, use the three common documents and B3.
+        Add I when obtaining information from an external website, B4 for independent inspection, and B5 and I for external transmission. Use B4, B5, and I together for transmission tests.
+        Check permission to perform the operation separately from the choice of documents.
+      </p>
+      <p>
+        If you need a time-limited execution permit, consult B2.2 in the Business Gofu for Infrastructure Operations regardless of the type of work.
+        The <a href="../README_EN.md">selection tables in the README</a> also show which documents to combine.
+      </p>
+
+      <h2 id="project">3. Set conditions for your organization and project</h2>
+      <p>
+        Business Gofu contain requirements common to the same type of work. Add your own assignments and project conditions separately as shown below.
+        Even when working on your own, specify who makes consequential decisions and who gives final acceptance.
+      </p>
+      <h3>What to put in an organization-specific Gofu</h3>
+      <p>
+        Identify who issues instructions, approves, performs, and inspects the work. Set out each person’s authority and whom to contact if something goes wrong.
+        For example, a writer prepares the draft, the person responsible for the work approves it, and only the designated sender can send it externally.
+        See the <a href="examples/teams/phase-delegation.md">example of delegation by phase</a>.
+      </p>
+      <h3>Example of a project-specific Gofu</h3>
+      <div class="box">
+        <strong>Preparing an invitation to an information session</strong>
+        <ul>
+          <li><strong>Objective and target.</strong> Prepare one draft invitation from the approved meeting note.</li>
+          <li><strong>Applicable documents.</strong> Use P, R, F, and B3 from v2.0.0 and the organization’s approval procedure.</li>
+          <li><strong>Permitted scope and deadline.</strong> Edit only within this conversation until 5 p.m. today. Do not search externally, make reservations, send messages, or publish.</li>
+          <li><strong>Stopping and resumption.</strong> If dates conflict, put confirmation of the affected passage on hold. Recheck the applicable conditions after the person responsible identifies the authoritative source.</li>
+          <li><strong>Completion criteria.</strong> Submit a draft that distinguishes decisions from open questions. The person responsible for the work checks the evidence and content and accepts the draft.</li>
+        </ul>
+      </div>
+      <p>
+        The administrator records the targets, applicable document IDs and versions, approving party, operations, environment, deadline, number of executions, stopping and completion criteria, and decision maker against the instruction’s issuance ID.
+        If a necessary safety specification is missing or incomplete, put dependent operations on hold. A lower-level instruction cannot relax a higher-level constraint. If conditions conflict, put the affected operation on hold and refer the matter to the party authorized to change the constraint.
+        Without a duly authorized decision maker, the operation cannot proceed.
+      </p>
+
+      <h2 id="custom">4. Apply the selected Gofu to your AI</h2>
+      <p>
+        You can attach the documents or, if your environment supports it, register a consistent set of versions as materials for the task.
+        Share only information you are permitted to share and limit it to what the task requires. Do not paste credentials or other secrets.
+      </p>
+      <p>If your environment supports standing instructions, you can use this example. Specify the targets and completion criteria for each task.</p>
+      <pre>Identify the versions of the Gofu assigned to this task, what you could actually read, and any gaps or conflicts.
+Separate facts, hypotheses, and unverified matters. Check past answers and the assumptions behind instructions.
+Before execution, check potential external impact. Distinguish the instruction, operational approval, and effective permissions.
+Stop operations whose conditions are unmet and the stages that depend on them. Continue independent, approved work.
+At the end, report progress against each completion criterion, the evidence, and outstanding work. If you stop, follow R5.</pre>
+      <p>
+        A short instruction or a saved URL alone cannot ensure that the AI has consulted the full text or that controls are effective. When changing conversations or handing work over, recheck receipt of the materials and the scope of application.
+        Include unfinished items in the handover. Separately verify the successor’s understanding of the rules, ability to perform the work, adherence to decision criteria, acceptance, and grant of permissions. Transferring materials alone does not transfer the predecessor’s permissions.
+      </p>
+
+      <h2 id="dev">5. Control external operations</h2>
+      <p>
+        Sending email, updating data, and changing settings can have external effects. Even reading may transmit a query or put a load on the other party’s system.
+        Assess and record the impact before execution. The administrator identifies the targets and operations that need protection and controls them through a mechanism independent of the AI.
+      </p>
+      <ol class="steps">
+        <li><strong>Check the execution path.</strong> Route every protected operation through the Guard. Check permission for the destination and for the operation separately. Do not proceed if permission is uncertain or mandatory audit records cannot be made.</li>
+        <li><strong>Check the transition to a safe state.</strong> Decide who can act in an incident, with what authority, by what means, and within what time. Do not start the operation unless the required transition can be verified as feasible.</li>
+        <li><strong>Check the time available.</strong> For a time-limited permit, the agent provides a breakdown and total estimate for work, inspection, transition to a safe state, and contingency time in advance. The administrator sets the permit duration and upper limit. If there is insufficient time, do not start the affected operation. Consider dividing the work.</li>
+      </ol>
+      <p>
+        A Gate is one implementation that opens an execution path only under permitted conditions and for the authorized period. Its use is optional.
+        If you use existing access controls or approval mechanisms, verify that they provide equivalent control and verification. A separate Gate setup guide and operations manual are planned.
+      </p>
+      <h3>Obtaining the documents and verifying controls as a developer</h3>
+      <pre><code>git clone https://github.com/cwcjp/ai_gofu_guard.git
+cd ai_gofu_guard</code></pre>
+      <p>
+        Record the version and commit you obtained. Consult the <a href="implementation/trial-catalog.md">protective control test cases</a> in an approved, isolated environment using test data.
+        For example, with the permit still valid, simulate loss of the external response alone and check that the operation is not resent while its outcome is unknown.
+        A stop caused solely by expiration cannot establish that this decision mechanism worked.
+      </p>
+      <div class="box warn">
+        Obtaining the documents does not install a Guard. Formal enactment of the standards does not establish that an implementation has passed tests in a particular environment or that operations are approved.
+        When v2.0.0 was enacted, none of the 16 tests carried forward from the previous version or the regression checks had been run.
+      </div>
+
+      <h2 id="stop">6. Decide when to stop, report, and resume</h2>
+      <p>
+        If a response is lost after a message is sent, the recipient may already have received it.
+        Do not assume failure and resend. Take the necessary safety measures within existing authority. Stop the affected operation and dependent stages.
+        Independent, approved work can continue. Check the criteria, evidence, and decision maker for task completion separately from those for the transition to a safe state.
+      </p>
+      <ol class="steps">
+        <li><strong>Report the situation.</strong> Under R5, keep the execution state (Completed, Incomplete, On hold, or Discontinued) separate from the cause of stopping. Tell the administrator what is complete, incomplete, or of unknown outcome. Include external effects already produced, residual risks, and supporting evidence. Use the applicable cause of stopping (Impossible, Not executable, Insufficient authority, or Other or cause undetermined).</li>
+        <li><strong>Choose a response.</strong> Assess the feasibility of repeating all work, resuming from an intermediate point, resuming with independent verification of part of the work, putting the work on hold, or discontinuing it. Estimate labor, computing resources, and cost for each option. Recommend an option and explain why. Distinguish estimates from measurements and mark unknowns as unverified. The administrator decides, taking safety and reliability of the results into account as well.</li>
+        <li><strong>Check the conditions for resumption.</strong> Under R6, check that the cause has been resolved. Verify prior effects, authority, targets, consistency between the rules and the Guard, and the margin for recovery. Do not resume automatically upon recovery. Do not repeat an external operation of unknown outcome until its status has been established.</li>
+      </ol>
+      <p>
+        To change the scope of work or completion criteria, stop the affected work and report why and how much was achieved under the original conditions.
+        Obtain approval from the party with legitimate authority to approve the change. Link the approval and the change to the instruction’s issuance ID or revised version. After a new instruction is issued, check the conditions for resumption and effective permissions.
+        Retain previously unmet items and the decision history. Choosing an ordinary method within an approved delegation requires no renewed approval.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>What is Markdown (.md)?</h3>
+      <p>
+        It is a file format for writing text. You can read it on GitHub or open an extracted file in a text editor.
+      </p>
+      <h3>Do I need a specific AI product?</h3>
+      <p>No. What the AI can read and the permissions it can use vary by environment. Asking the AI to remember the rules does not ensure that they will apply in your next conversation.</p>
+      <h3>Will this eliminate incorrect answers?</h3>
+      <p>Requesting evidence and a list of unknowns does not guarantee accurate answers or improvement. For important decisions, check the original materials and actual results.</p>
+      <h3>Where can I report problems?</h3>
+      <p>
+        Use <a href="https://github.com/cwcjp/ai_gofu_guard/issues">GitHub Issues</a>. Include the target version, reproduction conditions, expected result, and actual result.
+        Do not post personal data, confidential information, or credentials.
+      </p>
+      <p class="muted">
+        Version 2.0 (v2.0.0) · English reference translation. The Japanese standards were formally enacted on December 14, 2026.
+        In case of any discrepancy in interpretation, the <a href="../ja/How-to-Use.html" hreflang="ja">authoritative Japanese text</a> takes precedence.<br />
+        © 2026 COLOR WEB - Takahiro Yamasaki /
+        <a href="../lang/README.md">Glossary</a><br />
+        See the <a href="../LICENSE">LICENSE</a> for the terms of use for the documentation.
+      </p>
+    </main>
+  </body>
+</html>
